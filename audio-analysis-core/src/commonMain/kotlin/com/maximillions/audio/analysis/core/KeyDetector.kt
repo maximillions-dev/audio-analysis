@@ -33,7 +33,7 @@ class KeyDetector {
     
     private fun correlate(chroma: FloatArray, profile: FloatArray, tonic: Int): Double {
         val rotated = FloatArray(12)
-        for (i in 0 until 12) rotated[i] = profile[(i + tonic) % 12]
+        for (i in 0 until 12) rotated[i] = profile[(i - tonic + 12) % 12]
 
         val cMean = chroma.average()
         val pMean = rotated.average()
